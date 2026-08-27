@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LC Mecânica Automotiva — Excelência em Mecânica e Estética Automotiva</title>
+    
+    <!-- Favicon / Ícone da Aba -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-body: #08080c;
+            --bg-card: #121319;
+            --bg-card-hover: #181a24;
+            --text-main: #f5f5f7;
+            --text-muted: #9ea3b0;
+            --primary-red: #e51d25;
+            --primary-red-hover: #c4141b;
+            --chrome-silver: #d1d5db;
+            --border-color: #20222e;
+            --shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Keyframes de Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(229, 29, 37, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(229, 29, 37, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(229, 29, 37, 0); }
+        }
+
+        /* Header / Logo */
+        header {
+            background: rgba(8, 8, 12, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .header-brand:hover {
+            transform: scale(1.03);
+        }
+
+        .header-brand img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+            background: rgba(229, 29, 37, 0.15);
+        }
+
+        /* Container Principal */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-block {
+            padding-top: 80px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            animation: fadeInUp 0.8s ease-out cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* Topo Banner / Hero */
+        .hero {
+            background: linear-gradient(180deg, rgba(8, 8, 12, 0.75) 0%, rgba(8, 8, 12, 0.98) 100%), 
+                        url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=1200') center/cover no-repeat;
+            color: #fff;
+            padding: 70px 40px;
+            border-radius: 20px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-content { max-width: 650px; }
+
+        .hero-logo-img {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.9));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span { color: var(--primary-red); }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Botões */
+        .btn {
+            background: var(--primary-red);
+            color: #ffffff;
+            padding: 16px 32px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(229, 29, 37, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: var(--primary-red-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(229, 29, 37, 0.45);
+        }
+
+        .btn-whatsapp {
+            background: var(--primary-red);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(229, 29, 37, 0.35);
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--primary-red-hover);
+            box-shadow: 0 14px 28px rgba(229, 29, 37, 0.5);
+        }
+
+        /* Seções e Títulos */
+        .section-header { 
+            margin-bottom: 45px; 
+            text-align: left;
+        }
+        
+        .section-header .tagline {
+            color: var(--primary-red);
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-header h2 { 
+            font-size: 2.3rem; 
+            font-weight: 900; 
+            color: #ffffff; 
+            letter-spacing: -0.5px;
+        }
+        
+        .section-header p { 
+            color: var(--text-muted); 
+            margin-top: 10px; 
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+
+        /* Layout Grids */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 30px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+
+        .card {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card:hover {
+            border-color: rgba(229, 29, 37, 0.5);
+            background: var(--bg-card-hover);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 22px;
+            background: var(--primary-red);
+            border-radius: 2px;
+            transition: height 0.3s ease;
+        }
+
+        .card:hover h3::before {
+            height: 28px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* COMO FUNCIONA (Etapas Detalhadas) */
+        .step-card {
+            position: relative;
+            background: var(--bg-card);
+            padding: 35px 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            border-color: rgba(229, 29, 37, 0.5);
+            transform: translateY(-4px);
+        }
+
+        .step-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            line-height: 1;
+            margin-bottom: 16px;
+            opacity: 0.9;
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover .step-number {
+            transform: scale(1.1);
+        }
+
+        .step-card h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* SERVIÇOS (Listas Detalhadas) */
+        .service-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        .service-list li {
+            color: var(--text-main);
+            font-size: 1.05rem;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.2s ease;
+        }
+
+        .service-list li:hover {
+            transform: translateX(6px);
+        }
+
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+
+        .service-list li::before {
+            content: "✓";
+            color: var(--primary-red);
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        /* Highlight Boxes / Diferenciais & Confiança */
+        .trust-box {
+            background: linear-gradient(145deg, #121319 0%, #1a1c27 100%);
+            border-left: 4px solid var(--primary-red);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .trust-box:hover {
+            transform: translateX(6px);
+            border-left-width: 6px;
+        }
+
+        .trust-box h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .trust-box p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* Banner Chamada Final CTA */
+        .cta-banner {
+            background: linear-gradient(135deg, #e51d25 0%, #8a0b10 100%);
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 60px;
+            margin-bottom: 40px;
+            color: #ffffff;
+            box-shadow: 0 20px 50px rgba(229, 29, 37, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .cta-banner:hover {
+            transform: scale(1.01);
+        }
+
+        .cta-banner h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-banner p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-banner .btn-white {
+            background: #ffffff;
+            color: var(--primary-red);
+            font-size: 1.1rem;
+            padding: 18px 36px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .cta-banner .btn-white:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(0,0,0,0.4);
+        }
+
+        /* Seção Informações */
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: border-color 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: rgba(229, 29, 37, 0.4);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+        }
+
+        /* Botões Flutuantes */
+        .floating-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .chat-bubble {
+            background: #ffffff;
+            color: #08080c;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            box-shadow: var(--shadow);
+            animation: float 3s ease-in-out infinite;
+            border: 1px solid var(--border-color);
+        }
+
+        .float-btn {
+            padding: 14px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .float-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+        }
+
+        .float-whatsapp { 
+            background: var(--primary-red); 
+            box-shadow: 0 8px 25px rgba(229, 29, 37, 0.4);
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        .float-whatsapp:hover {
+            background: var(--primary-red-hover);
+        }
+
+        .float-instagram { 
+            background: linear-gradient(45deg, #181a24, #2d3041); 
+            border: 1px solid var(--border-color);
+        }
+
+        .float-instagram:hover {
+            background: linear-gradient(45deg, #232635, #3b3f54);
+        }
+
+        footer {
+            background: #040406;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+
+        footer a { color: var(--primary-red); text-decoration: none; font-weight: 600; }
+
+        @media (max-width: 850px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding: 40px 20px; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .hero-buttons { justify-content: center; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-header h2 { font-size: 1.8rem; }
+            .cta-banner h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header>
+        <a href="#inicio" class="header-brand">
+            <img src="logo.png" alt="LC Mecânica Automotiva Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#como-funciona" class="nav-link">Como Funciona</a></li>
+            <li><a href="#porque-confiar" class="nav-link">Diferenciais</a></li>
+            <li><a href="#servicos" class="nav-link">Serviços</a></li>
+            <li><a href="#confianca" class="nav-link">Garantia</a></li>
+            <li><a href="#informacoes" class="nav-link">Informações</a></li>
+        </ul>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="section-block" style="border-bottom: none;">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Soluções Mecânicas de Alta Precisão & <span>Estética Automotiva</span></h1>
+                    <p>Referência em Fonseca, Niterói. Cuidamos do motor à pintura do seu veículo com diagnósticos computadorizados de última geração e transparência absoluta em cada detalhe.</p>
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/5521964141168" target="_blank" class="btn btn-whatsapp">📱 Falar Direto no WhatsApp</a>
+                        <a href="#servicos" class="btn" style="background: rgba(255,255,255,0.08); border: 1px solid var(--border-color); box-shadow: none;">Ver Nossos Serviços</a>
+                    </div>
+                </div>
+
+                <img src="logo.png" alt="LC Mecânica Automotiva" class="hero-logo-img">
+            </div>
+        </section>
+
+        <!-- COMO FUNCIONA -->
+        <section id="como-funciona" class="section-block">
+            <div class="section-header">
+                <span class="tagline">Passo a Passo Simplificado</span>
+                <h2>Como Funciona o Nosso Atendimento</h2>
+                <p>Criamos um fluxo transparente e ágil para você acompanhar cada etapa da manutenção do seu carro sem surpresas.</p>
+            </div>
+
+            <div class="grid-4">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3>Contato Inicial</h3>
+                    <p>Você entra em contato pelo WhatsApp ou traz o veículo diretamente até a nossa oficina na Alameda São Boaventura, 422.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3>Diagnóstico Técnico</h3>
+                    <p>Realizamos uma inspeção rigorosa com Scanner Automotivo e Osciloscópio para identificar a causa exata de qualquer falha.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3>Orçamento Transparente</h3>
+                    <p>Apresentamos um orçamento detalhado com as peças necessárias e a mão de obra. O serviço só começa após sua aprovação.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <h3>Execução & Entrega</h3>
+                    <p>Executamos o trabalho com componentes de qualidade, fazemos os testes de segurança e entregamos seu carro pronto.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORQUE CONFIAR NA LC -->
+        <section id="porque-confiar" class="section-block">
+            <div class="section-header">
+                <span class="tagline">Nossos Diferenciais</span>
+                <h2>Por Que Confiar na LC Mecânica?</h2>
+                <p>Entendemos a importância da sua segurança e do seu investimento. Veja o que garante a tranquilidade dos nossos clientes.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Tecnologia de Ponta</h3>
+                    <p>Trabalhamos com osciloscópio avançado e scanners atualizados. Não tentamos adivinhar defeitos; diagnosticamos com precisão o que o motor realmente precisa.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Transparência Total</h3>
+                    <p>Explicamos tudo de forma simples e direta. Sem termos confusos ou trocas desnecessárias de peças. Você acompanha tudo.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Profissionais Qualificados</h3>
+                    <p>Nossa equipe conta com ampla experiência em mecânica, eletrônica embarcada e pintura automotiva, mantendo padrões rigorosos de qualidade.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Especialistas em Pintura</h3>
+                    <p>Além da parte mecânica, oferecemos funilaria, pintura e polimento de alto nível. Seu carro sai renovado por completo em um só lugar.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Compromisso com Prazos</h3>
+                    <p>Respeitamos a sua rotina. Nossa organização interna e diagnósticos rápidos garantem a entrega do veículo dentro do prazo combinado.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Atendimento Personalizado</h3>
+                    <p>Aqui você fala diretamente com quem entende do assunto. Tire suas dúvidas via WhatsApp com suporte dedicado e atencioso.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVIÇOS -->
+        <section id="servicos" class="section-block">
+            <div class="section-header">
+                <span class="tagline">Soluções Completas</span>
+                <h2>Nossos Serviços Especializados</h2>
+                <p>Estrutura completa para atender todas as necessidades mecânicas e estéticas do seu veículo.</p>
+            </div>
+
+            <div class="grid-2">
+                <!-- Card 1: Mecânica -->
+                <div class="card">
+                    <h3>🛠️ Mecânica & Diagnósticos Avançados</h3>
+                    <p style="margin-bottom: 15px;">Manutenção preventiva e corretiva com tecnologia computadorizada de última geração:</p>
+                    <ul class="service-list">
+                        <li>Mecânica em geral</li>
+                        <li>Injeção eletrônica</li>
+                        <li>Diagnóstico com scanner automotivo</li>
+                        <li>Diagnóstico com osciloscópio</li>
+                        <li>Revisão e manutenção de freios</li>
+                        <li>Suspensão completa e amortecedores</li>
+                        <li>Troca e manutenção de embreagem</li>
+                        <li>Manutenção de ar-condicionado</li>
+                        <li>Elétrica automotiva geral</li>
+                        <li>Limpeza e equalização de bicos injetores</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Pintura e Estética -->
+                <div class="card">
+                    <h3>🎨 Pintura, Funilaria & Estética</h3>
+                    <p style="margin-bottom: 15px;">Recuperação estética para manter seu veículo novo, protegido e valorizado:</p>
+                    <ul class="service-list">
+                        <li>Pintura em geral (estufa e acabamento fino)</li>
+                        <li>Recuperação especializada de para-choque</li>
+                        <li>Polimentos técnicos e cristalização</li>
+                        <li>Lanternagem e alinhamento de lataria</li>
+                        <li>Retoques rápidos e remoção de arranhões</li>
+                        <li>Revitalização de plásticos e ópticos</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONFIANÇA -->
+        <section id="confianca" class="section-block">
+            <div class="section-header">
+                <span class="tagline">Compromisso & Segurança</span>
+                <h2>Confiança e Garantia de Satisfação</h2>
+                <p>Sua tranquilidade ao dirigir é o nosso objetivo principal. Construímos relacionamentos baseados em resultados comprovados.</p>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <div class="trust-box">
+                        <h4>🛡️ Garantia de Serviço Executado</h4>
+                        <p>Todos os serviços realizados na LC contam com garantia. Trabalhamos apenas com peças confiáveis de fornecedores homologados.</p>
+                    </div>
+
+                    <div class="trust-box">
+                        <h4>🔍 Diagnósticos Sem Adivinhações</h4>
+                        <p>Esqueça a troca de peças sem resolver o problema. Com os diagnósticos por osciloscópio, identificamos o componente exato com defeito.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="trust-box">
+                        <h4>🤝 Respeito ao Seu Orçamento</h4>
+                        <p>Priorizamos o que é urgente para a sua segurança e informamos o que pode ser planejado para depois, sem empurrar serviços extras.</p>
+                    </div>
+
+                    <div class="trust-box">
+                        <h4>🚘 Cuidado de Ponta a Ponta</h4>
+                        <p>Tratamos cada veículo com máximo zelo, utilizando proteção nos bancos e componentes durante todo o tempo de oficina.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner CTA Principal da Seção -->
+            <div class="cta-banner">
+                <h2>Pronto Para Cuidar do Seu Carro?</h2>
+                <p>Clique abaixo para tirar dúvidas, pedir uma estimativa ou conversar com nossos especialistas pelo WhatsApp.</p>
+                <a href="https://wa.me/5521964141168" target="_blank" class="btn btn-white">📲 Entrar em Contato pelo WhatsApp</a>
+            </div>
+        </section>
+
+        <!-- SEÇÃO INFORMAÇÕES -->
+        <section id="informacoes" class="section-block" style="border-bottom: none;">
+            <div class="section-header">
+                <span class="tagline">Contato & Detalhes</span>
+                <h2>Informações Gerais</h2>
+                <p>Estamos estrategicamente localizados em Niterói para atender você com facilidade.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <strong style="color: #fff; font-size: 1.1rem; display: block;">Endereço:</strong>
+                            <p>Alameda São Boaventura, 422 - Fonseca, Niterói - RJ</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div>
+                            <strong style="color: #fff; font-size: 1.1rem; display: block;">Telefone / WhatsApp:</strong>
+                            <p><a href="https://wa.me/5521964141168" target="_blank" style="color: var(--primary-red); font-weight: 700; text-decoration: none;">(21) 96414-1168</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">🕒</div>
+                        <div>
+                            <strong style="color: #fff; font-size: 1.1rem; display: block;">Horário de Funcionamento:</strong>
+                            <p>Segunda a Sexta: 08h às 18h</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 10px;">
+                        <a href="https://wa.me/5521964141168" target="_blank" class="btn btn-whatsapp" style="width: 100%; justify-content: center;">💬 Conversar no WhatsApp Agora</a>
+                    </div>
+                </div>
+
+                <div class="info-card" style="justify-content: center; align-items: center; text-align: center; background: linear-gradient(145deg, #111218 0%, #171822 100%);">
+                    <img src="logo.png" alt="LC Mecânica Automotiva" style="max-width: 260px; width: 100%; margin-bottom: 20px;" class="hero-logo-img">
+                    <h3 style="color: #fff; font-size: 1.4rem; font-weight: 800; margin-bottom: 10px;">LC Mecânica Automotiva</h3>
+                    <p style="color: var(--text-muted); max-width: 400px;">Qualidade, transparência e tecnologia para a manutenção preventiva e estética do seu veículo.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Botões Flutuantes -->
+    <div class="floating-container">
+        <div class="chat-bubble">💬 Tire suas dúvidas agora!</div>
+        <a href="https://www.instagram.com/mecanicaautomotivalc" target="_blank" class="float-btn float-instagram">Instagram</a>
+        <a href="https://wa.me/5521964141168" target="_blank" class="float-btn float-whatsapp">WhatsApp</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 LC Mecânica Automotiva — Fonseca, Niterói - RJ. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
